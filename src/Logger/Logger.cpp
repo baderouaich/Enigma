@@ -1,8 +1,11 @@
 #include <pch.hpp>
 #include "Logger.hpp"
 
+#include <spdlog/sinks/rotating_file_sink.h>
+
 #include <Utility/DateTimeUtils.hpp>
 #include <Utility/FileUtils.hpp>
+#include <Utility/SizeUtils.hpp>
 
 NS_ENIGMA_BEGIN
 
@@ -16,8 +19,10 @@ void Logger::initialize() {
   // File Logger
   //log_sinks[1] = std::make_shared<spdlog::sinks::basic_file_sink_mt>(Constants::Logger::LOG_FILE_PATH, true);
   const fs::path logsDir = ResourceManager::getLogsDir();
-  const fs::path logFilepath = logsDir / DateTimeUtils::now("Enigma-%Y%m%d%H%M%S.log");
-  log_sinks[1] = std::make_shared<spdlog::sinks::basic_file_sink_mt>(logFilepath.string(), true);
+  // const fs::path logFilepath = logsDir / DateTimeUtils::now("Enigma-%Y%m%d%H%M%S.log");
+  const fs::path logFilepath = logsDir / DateTimeUtils::now("Enigma.log");
+  // log_sinks[1] = std::make_shared<spdlog::sinks::basic_file_sink_mt>(logFilepath.string(), true);
+  log_sinks[1] = std::make_shared<spdlog::sinks::rotating_file_sink_mt>(logFilepath.string(), ENIGMA_MB_TO_BYTES(5), 3, false);
 
   // Set pattern of the console logger => [time] [trace/info/debug...]: msg]
   log_sinks[0]->set_pattern("%^[%T] [%l]: %v%$"); // regex like pattern output format https://github.com/gabime/spdlog/wiki/3.-Custom-formatting
