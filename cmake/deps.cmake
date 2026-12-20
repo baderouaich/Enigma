@@ -29,7 +29,7 @@ add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/lib/glad EXCLUDE_FROM_ALL)
 
 FetchContent_Declare(glfw
   GIT_REPOSITORY "https://github.com/glfw/glfw"
-  GIT_TAG "3.4"
+  GIT_TAG "3.5.1"
   GIT_SHALLOW TRUE
   GIT_PROGRESS TRUE
   EXCLUDE_FROM_ALL # to exclude this dependency from being installed with Enigma install target
