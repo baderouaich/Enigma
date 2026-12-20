@@ -1,5 +1,5 @@
-cmake_minimum_required(VERSION 3.20)
-project(Enigma VERSION "3.2.2" DESCRIPTION "A Simple, Reliable and Efficient Encryption Tool" LANGUAGES CXX)
+cmake_minimum_required(VERSION 3.28)
+project(Enigma VERSION "4.0.0" DESCRIPTION "A Simple, Reliable, and Efficient Open-Source Encryption Tool featuring quantum-resistant symmetric ciphers (AES-256-GCM, Serpent-256-GCM, ChaCha20-Poly1305, Twofish-256-GCM, Camellia-256-GCM) and classic asymmetric encryption." LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -57,8 +57,8 @@ target_compile_definitions(${PROJECT_NAME} PRIVATE
 )
 target_compile_definitions(${PROJECT_NAME} PUBLIC
   ENIGMA_VERSION="${PROJECT_VERSION}"
-  ENIGMA_VERSION_MINOR=${PROJECT_VERSION_MINOR}
   ENIGMA_VERSION_MAJOR=${PROJECT_VERSION_MAJOR}
+  ENIGMA_VERSION_MINOR=${PROJECT_VERSION_MINOR}
   ENIGMA_VERSION_PATCH=${PROJECT_VERSION_PATCH}
   ENIGMA_DESCRIPTION="${PROJECT_DESCRIPTION}"
   LOCAL_RES_DIR="${CMAKE_CURRENT_SOURCE_DIR}/res"

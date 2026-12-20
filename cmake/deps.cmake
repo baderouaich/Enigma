@@ -2,7 +2,8 @@ include(FetchContent)
 set(BUILD_SHARED_LIBS OFF CACHE BOOL "Build shared libraries" FORCE)
 set(BUILD_STATIC_LIBS ON CACHE BOOL "Build static libraries" FORCE)
 
-include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/cryptopp.cmake)
+#include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/cryptopp.cmake)
+include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/cryptopp-modern.cmake)
 
 FetchContent_Declare(cpr
   GIT_REPOSITORY "https://github.com/libcpr/cpr"
@@ -63,17 +64,17 @@ add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/lib/inih EXCLUDE_FROM_ALL)
 
 # https://github.com/nlohmann/json?tab=readme-ov-file#embedded-fetchcontent
 # Avoid warning about DOWNLOAD_EXTRACT_TIMESTAMP in CMake 3.24:
-if (CMAKE_VERSION VERSION_GREATER_EQUAL "3.24.0")
-  cmake_policy(SET CMP0135 NEW)
-endif ()
-FetchContent_Declare(json
-  URL "https://github.com/nlohmann/json/releases/download/v3.12.0/json.tar.xz"
-  GIT_SHALLOW TRUE  # redundant
-  GIT_PROGRESS TRUE
-  EXCLUDE_FROM_ALL # to exclude this dependency from being installed with Enigma install target
-)
-FetchContent_MakeAvailable(json)
-
+#if (CMAKE_VERSION VERSION_GREATER_EQUAL "3.24.0")
+#  cmake_policy(SET CMP0135 NEW)
+#endif ()
+#FetchContent_Declare(json
+#  URL "https://github.com/nlohmann/json/releases/download/v3.12.0/json.tar.xz"
+#  GIT_SHALLOW TRUE  # redundant
+#  GIT_PROGRESS TRUE
+#  EXCLUDE_FROM_ALL # to exclude this dependency from being installed with Enigma install target
+#)
+#FetchContent_MakeAvailable(json)
+add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/lib/json EXCLUDE_FROM_ALL)
 
 #FetchContent_Declare(portable_file_dialogs
 #  GIT_REPOSITORY "https://github.com/samhocevar/portable-file-dialogs"
@@ -156,7 +157,7 @@ set(ENIGMA_DEPENDENCIES
   imgui
   infoware
   inih
-  nlohmann_json::nlohmann_json
+  nlohmann_json
   tinyfiledialogs
   #portable_file_dialogs
   spdlog
@@ -168,10 +169,10 @@ set(ENIGMA_DEPENDENCIES
 )
 # Append Ws2_32 if we're on windows for the SingleProcessInstance socket
 if (WIN32)
-  set(ENIGMA_DEPENDENCIES ${ENIGMA_DEPENDENCIES} Ws2_32)
+  list(APPEND ENIGMA_DEPENDENCIES ${ENIGMA_DEPENDENCIES} Ws2_32)
 endif ()
 
 # Append Catch2 if we're testing
 if (ENIGMA_ENABLE_TESTS)
-  set(ENIGMA_DEPENDENCIES ${ENIGMA_DEPENDENCIES} Catch2::Catch2WithMain)
+    list(APPEND ENIGMA_DEPENDENCIES ${ENIGMA_DEPENDENCIES} Catch2::Catch2WithMain)
 endif ()

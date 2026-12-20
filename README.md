@@ -8,10 +8,13 @@
 <!--LOGO-->
 <!-- ![Enigma](res/branding/EnigmaLogoWolf_860x869.png) -->
 <!-- <img src="res/branding/EnigmaLogoWolf_860x869.png" width="330"/> -->
-<img src="res/branding/Logo.png" width="250" />
+
+<img src="res/branding/Banner.jpg" width="1280" />
+
 
 <!--DESCRIOTION-->
-A Simple, Reliable and Efficient Encryption Tool <small>(for personal use)</small><br>
+A Simple, Reliable, and Efficient Open-Source Encryption Tool featuring **quantum-resistant** symmetric ciphers (**AES-256-GCM, Serpent-256-GCM, ChaCha20-Poly1305, Twofish-256-GCM, Camellia-256-GCM**) and classic asymmetric encryption.
+
 <!--
 Built to solve 3 problems i had:
 - huge personnel files take too much space in storage clouds <strong>(Solved by Compression)</strong>
@@ -33,18 +36,32 @@ Built to solve 3 problems i had:
 | Windows MSVC Tests (x64)  | [![Windows](https://img.shields.io/github/actions/workflow/status/baderouaich/Enigma/build-windows-msvc-tests.yml?branch=main)](https://github.com/baderouaich/Enigma/actions/workflows/build-windows-msvc-tests.yml)   |
 
 ## Supported Encryption Algorithms
-> <small>Asymmetric</small>
-- :white_check_mark: <strong>RSA-OAEP-SHA256</strong>
 
-> <small>Symmetric [Authenticated Encryption](https://www.cryptopp.com/wiki/Authenticated_Encryption)</small>
-- :white_check_mark: <strong>AES-GCM</strong>
-- :white_check_mark: <strong>ChaCha20Poly1305</strong>
-- :white_check_mark: <strong>Camellia-GCM</strong>
-- :white_check_mark: <strong>Serpent-GCM</strong>
-- :white_check_mark: <strong>Twofish-GCM</strong>
-- :white_check_mark: <strong>IDEA-EAX</strong>
-- :white_check_mark: <strong>Blowfish-EAX</strong>
-- :white_check_mark: <strong>TripleDES-EAX</strong>
+### Symmetric Encryption (Password / Shared-Key)
+*Best for encrypting files, backups, and sensitive data using a strong password. Uses [Authenticated Encryption](https://www.cryptopp.com/wiki/Authenticated_Encryption) to protect both privacy and data integrity.*
+
+#### Recommended & Quantum-Resistant (256-Bit)
+Safe for long-term storage and resistant to future quantum computer attacks:
+* :white_check_mark: **AES-256-GCM** *(Recommended default - fastest on modern CPUs)*
+* :white_check_mark: **ChaCha20-Poly1305** *(Great fast alternative, especially on mobile or older hardware)*
+* :white_check_mark: **Serpent-256-GCM** *(Extra-conservative security margin)*
+* :white_check_mark: **Twofish-256-GCM** *(Strong, battle-tested AES alternative)*
+* :white_check_mark: **Camellia-256-GCM** *(International standard comparable to AES-256)*
+
+#### Legacy Compatibility
+Included only for compatibility with older systems - avoid for new files:
+* :white_check_mark: **Blowfish-EAX** *(Older cipher; not ideal for very large files)*
+* :white_check_mark: **TripleDES-EAX** *(Older 168-bit banking/legacy standard)*
+* :white_check_mark: **IDEA-EAX** *(Older 128-bit cipher; lower quantum safety margin)*
+
+---
+
+### Asymmetric Encryption (Public / Private Key)
+*Best for sharing encrypted data with someone else without sharing a secret password first:*
+* :white_check_mark: **RSA-OAEP-SHA256** *(Standard public-key encryption; classical security only)*
+
+> [!NOTE]
+> **💡 Quick Tip for Beginners:** If you aren't sure which option to choose, pick **AES-256-GCM** with a strong password. Its 256-bit key is strong enough to stay safe even against advanced quantum computers.
 
 ## Extra Tools
 - Strong Password Generator

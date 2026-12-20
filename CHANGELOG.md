@@ -1,3 +1,14 @@
+# 4.0.0
+- Upgraded GLFW from 3.4 to 3.5.1
+- Upgraded ImGui from v1.90.9 to v1.93.1
+- Upgraded libcpr from v1.11.1 to v1.15.1
+- Upgraded stb_image from v2.25 to v2.34
+- Upgraded zlib from v1.3.1 to v1.4
+- Upgraded SQLiteCpp from 3.3.3 to 3.4.0
+- Upgraded spdlog from v1.8.2 to v1.17.0
+- Upgraded Catch2 from v3.7.1 to v3.16.1
+- Migrated to cryptopp-modern for post-quantum encryption
+
 # 3.2.0
 - New Encryption Algorithm `Camelia-256-GCM`
 - New Encryption Algorithm `Serpent-256-GCM`
