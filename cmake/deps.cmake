@@ -6,13 +6,17 @@ include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/cryptopp.cmake)
 
 FetchContent_Declare(cpr
   GIT_REPOSITORY "https://github.com/libcpr/cpr"
-  GIT_TAG "1.11.1"
+  GIT_TAG "1.15.1"
   GIT_SHALLOW TRUE
   GIT_PROGRESS TRUE
   EXCLUDE_FROM_ALL # to exclude this dependency from being installed with Enigma install target
 )
 set(BUILD_CURL_EXE OFF CACHE BOOL "Set to ON to build curl executable." FORCE)
 set(BUILD_STATIC_CURL ON CACHE BOOL "Build curl executable with static libcurl" FORCE)
+set(CPR_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+set(CPR_ENABLE_INSTALL OFF CACHE BOOL "" FORCE)
+set(CPR_USE_SYSTEM_ZLIB ON CACHE BOOL "" FORCE) # Reuses the zlib target above
+set(CPR_CURL_USE_LIBPSL OFF CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(cpr)
 
 
