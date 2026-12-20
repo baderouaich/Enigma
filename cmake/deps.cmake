@@ -86,11 +86,12 @@ FetchContent_MakeAvailable(json)
 
 FetchContent_Declare(spdlog
   GIT_REPOSITORY "https://github.com/gabime/spdlog"
-  GIT_TAG "v1.8.2"
+  GIT_TAG "v1.17.0"
   GIT_SHALLOW TRUE
   GIT_PROGRESS TRUE
   EXCLUDE_FROM_ALL # to exclude this dependency from being installed with Enigma install target
 )
+set(SPDLOG_USE_STD_FORMAT ON CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(spdlog)
 
 FetchContent_Declare(SQLiteCpp
