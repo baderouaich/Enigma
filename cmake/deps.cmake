@@ -117,11 +117,12 @@ add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/lib/tinyfiledialogs EXCLUDE_FROM_AL
 
 FetchContent_Declare(zlib
   GIT_REPOSITORY "https://github.com/madler/zlib"
-  GIT_TAG "v1.3.1"
+  GIT_TAG "v1.4"
   GIT_SHALLOW TRUE
   GIT_PROGRESS TRUE
   EXCLUDE_FROM_ALL # to exclude this dependency from being installed with Enigma install target
 )
+set(BUILD_TESTING OFF CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(zlib)
 
 if (ENIGMA_ENABLE_TESTS)
@@ -131,7 +132,7 @@ if (ENIGMA_ENABLE_TESTS)
   set(CATCH_ENABLE_REPRODUCIBLE_BUILD OFF CACHE BOOL "" FORCE)
   FetchContent_Declare(Catch2
     GIT_REPOSITORY "https://github.com/catchorg/Catch2"
-    GIT_TAG "v3.7.1"
+    GIT_TAG "v3.16.1"
     GIT_SHALLOW TRUE
     GIT_PROGRESS TRUE
     EXCLUDE_FROM_ALL # to exclude this dependency from being installed with Enigma install target
