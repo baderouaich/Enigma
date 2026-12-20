@@ -48,7 +48,7 @@ namespace Enigma::Constants {
 					CREATE TABLE IF NOT EXISTS Encryptions
 					(
 						ide		    INTEGER PRIMARY KEY AUTOINCREMENT,
-            algo		  INTEGER NOT NULL,			-- algorithm enum id used in encryption. e.g: AES=1 ..
+            algo      INTEGER NOT NULL,			-- algorithm enum id used in encryption. e.g: AES=1 ..
 						title		  VARCHAR(255) NOT NULL,
 						date_time	DATETIME NOT NULL,
 						size		  INTEGER NOT NULL,			-- size of compressed cipher in bytes
@@ -117,7 +117,7 @@ namespace Enigma::Constants {
     static constexpr auto COLOR4I_TO_COLOR4F = [](const float r, const float g, const float b, const float a) -> ImVec4 {
       return ImVec4{r / 255.0f, g / 255.0f, b / 255.0f, a / 255.0f};
     };
-    
+
     static constexpr ImVec4 PRIMARY_900 =
       COLOR4I_TO_COLOR4F(15, 17, 21, 255); // near-black background
 
@@ -247,7 +247,7 @@ namespace Enigma::Constants {
       static const ImVec4 LOADING_BACKGROUND_COLOR = {0.0f, 0.0f, 0.0f, 0.8f};
 
 
-      static const ImVec4 &SCENE_TITLE_BACKGROUND_COLOR = MENUBAR_BACKGROUND_COLOR;
+      static const ImVec4& SCENE_TITLE_BACKGROUND_COLOR = MENUBAR_BACKGROUND_COLOR;
 
 
     }

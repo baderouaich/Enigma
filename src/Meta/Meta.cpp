@@ -226,28 +226,28 @@ std::vector<byte> Meta::EnigmaCipherChunk::toBytes() const {
 
 bool Meta::isEnigmaFile(const fs::path& filename) {
   if (!fs::is_regular_file(filename)) {
-    ENIGMA_ERROR("Could not open file " + filename.string());
+    ENIGMA_ERROR("Could not open file {}", filename.string());
     return false;
   }
   std::ifstream ifs{filename, std::ios::binary | std::ios::ate};
   if (!ifs.good()) {
-    ENIGMA_ERROR("Could not open file " + filename.string());
+    ENIGMA_ERROR("Could not open file {}", filename.string());
     return false;
   }
   const auto fileSize = ifs.tellg();
   if (fileSize < static_cast<std::streampos>(sizeof(ENIGMA_MAGIC))) {
-    ENIGMA_ERROR("Not an Enigma encrypted file " + filename.string());
+    ENIGMA_ERROR("Not an Enigma encrypted file {}", filename.string());
     return false;
   }
   ifs.seekg(-static_cast<std::streamoff>(sizeof(ENIGMA_MAGIC)), std::ios::end); // seek backwards from the end
   if (!ifs.good()) {
-    ENIGMA_ERROR("Could not seek Enigma magic from file " + filename.string());
+    ENIGMA_ERROR("Could not seek Enigma magic from file {}", filename.string());
     return false;
   }
   magic_t magic{};
   ifs.read(reinterpret_cast<char *>(&magic), sizeof(magic));
   if (!ifs.good()) {
-    ENIGMA_ERROR("Could not read Enigma magic from file " + filename.string());
+    ENIGMA_ERROR("Could not read Enigma magic from file {}", filename.string());
     return false;
   }
   magic = LittleEndian::toHost(magic);

@@ -3,10 +3,10 @@
 #define ENIGMA_VERSION_H
 
 /** major, minor, patch string(needed for Enigma.rc) */
-#define ENIGMA_VERSION_STR "3.2.1"
+#define ENIGMA_VERSION_STR "${PROJECT_VERSION}"
 
 /**  major, minor, patch divided (needed for Enigma.rc) */
-#define ENIGMA_VERSION_DIV 3, 2, 1
+#define ENIGMA_VERSION_DIV ${PROJECT_VERSION_MAJOR}, ${PROJECT_VERSION_MINOR}, ${PROJECT_VERSION_PATCH}
 
 #define ENIGMA_LICENSE                                                                                 \
   "The MIT License (MIT)\n"                                                                            \

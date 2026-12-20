@@ -1,6 +1,5 @@
 #include <pch.hpp>
 #include "Camellia.hpp"
-
 NS_ENIGMA_BEGIN
 
 Camellia::Camellia(const Algorithm::Intent intent) noexcept

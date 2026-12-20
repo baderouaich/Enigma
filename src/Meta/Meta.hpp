@@ -7,7 +7,7 @@
 #include <bit>
 #include <fstream>
 #include <iostream>
-#include <sha.h>
+#include <cryptopp/sha.h>
 //#include <sha3.h>
 
 /**
@@ -24,7 +24,7 @@ class Meta final {
     using size_type = std::size_t;
     static constexpr magic_t ENIGMA_MAGIC = 0x456e69676d61;
     static constexpr magic_t ENIGMA_CIPHER_CHUNK_MAGIC = 0x43456e69676d6143;
-    static constexpr size_type ENIGMA_BUFFER_DEFAULT_SIZE = ENIGMA_KB_TO_BYTES(64); // 64KB chunk size is reasonable for memory usage and efficiency.
+    static constexpr size_type ENIGMA_BUFFER_DEFAULT_SIZE = 1_MiB; // 1MiB chunk size is reasonable for memory usage and efficiency.
 
 #pragma pack(push, 1)
     /// Encrypted buffer footer

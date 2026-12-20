@@ -2,10 +2,10 @@
 #include <Algorithm/Algorithm.hpp>
 #include <memory>
 #include <optional>
-#include <rsa.h>
-#include <base64.h>
+#include <cryptopp/rsa.h>
+#include <cryptopp/base64.h>
 #include <Utility/FileUtils.hpp>
-#include <pssr.h>
+#include <cryptopp/pssr.h>
 
 NS_ENIGMA_BEGIN
 /**

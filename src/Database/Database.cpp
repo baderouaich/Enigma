@@ -43,10 +43,10 @@ void Database::initialize() {
                                " and message: " + std::string(query->getErrorMsg()));
     }
   } catch (const SQLite::Exception& e) {
-    ENIGMA_CRITICAL(e.what());
+    ENIGMA_CRITICAL("{}", e.what());
     std::exit(EXIT_FAILURE);
   } catch (const std::exception& e) {
-    ENIGMA_CRITICAL(e.what());
+    ENIGMA_CRITICAL("{}", e.what());
   }
 }
 
@@ -56,6 +56,7 @@ void Database::shutdown() {
   if (m_database) {
     Vacuum();
   }
+  m_database.reset(nullptr);
 }
 
 std::int64_t Database::addEncryption(const std::unique_ptr<Encryption>& e) {
@@ -82,9 +83,9 @@ std::int64_t Database::addEncryption(const std::unique_ptr<Encryption>& e) {
     // Get inserted encryption id
     return m_database->getLastInsertRowid();
   } catch (const SQLite::Exception& e) {
-    ENIGMA_ERROR(e.what());
+    ENIGMA_ERROR("{}", e.what());
   } catch (const std::exception& e) {
-    ENIGMA_CRITICAL(e.what());
+    ENIGMA_CRITICAL("{}", e.what());
   }
   return std::int64_t(-1);
 }
@@ -111,9 +112,9 @@ std::int64_t Database::addCipherChunk(const std::unique_ptr<CipherChunk>& cc) {
     // Get inserted encryption id
     return m_database->getLastInsertRowid();
   } catch (const SQLite::Exception& e) {
-    ENIGMA_ERROR(e.what());
+    ENIGMA_ERROR("{}", e.what());
   } catch (const std::exception& e) {
-    ENIGMA_CRITICAL(e.what());
+    ENIGMA_CRITICAL("{}", e.what());
   }
   return std::int64_t(-1);
 }
@@ -232,9 +233,9 @@ bool Database::deleteEncryption(const std::int64_t ide) {
     ENIGMA_ASSERT_OR_THROW(r > 0, "Failed to delete encryption record");
     return true;
   } catch (const SQLite::Exception& e) {
-    ENIGMA_ERROR(e.what());
+    ENIGMA_ERROR("{}", e.what());
   } catch (const std::exception& e) {
-    ENIGMA_CRITICAL(e.what());
+    ENIGMA_CRITICAL("{}", e.what());
   }
   return false;
 }
@@ -287,9 +288,9 @@ bool Database::deleteAllEncryptions() {
     ENIGMA_ASSERT_OR_THROW(r > 0, "Failed to delete encryption records");
     return true;
   } catch (const SQLite::Exception& e) {
-    ENIGMA_ERROR(e.what());
+    ENIGMA_ERROR("{}", e.what());
   } catch (const std::exception& e) {
-    ENIGMA_CRITICAL(e.what());
+    ENIGMA_CRITICAL("{}", e.what());
   }
   return false;
 }

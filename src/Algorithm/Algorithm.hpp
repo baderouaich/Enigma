@@ -6,26 +6,26 @@
 // Crypto++
 #pragma warning(push, 0) // This ignores all warnings raised inside External headers
 #include <Utility/CryptoPPUtils.hpp>
-#include <cryptlib.h> // CryptoPP
-#include <filters.h>  // StringSink, StringSource, StreamTransformationFilter
-#include <hex.h>      // HexEncoder, HexDecoder
-#include <hkdf.h>     // HKDF
-#include <osrng.h>    // AutoSeededRandomPool
-#include <sha.h>      // SHA256
+#include <cryptopp/cryptlib.h> // CryptoPP
+#include <cryptopp/filters.h>  // StringSink, StringSource, StreamTransformationFilter
+#include <cryptopp/hex.h>      // HexEncoder, HexDecoder
+#include <cryptopp/hkdf.h>     // HKDF
+#include <cryptopp/osrng.h>    // AutoSeededRandomPool
+#include <cryptopp/sha.h>      // SHA256
 //#include <modes.h> // Paddings CBC, EBC...
-#include <aes.h> // AES
-#include <eax.h> // EAX Authentication Mode
-#include <gcm.h> // GCM Authentication Mode
+#include <cryptopp/aes.h> // AES
+#include <cryptopp/eax.h> // EAX Authentication Mode
+#include <cryptopp/gcm.h> // GCM Authentication Mode
 //#include <chacha.h> // ChaCha/Salsa20
-#include <blowfish.h>   // Blowfish
-#include <chachapoly.h> // ChaCha20Poly1305 Authenticated
-#include <des.h>        // TripleDES
-#include <idea.h>       // IDEA
-#include <pssr.h>       // RSA Signer & Verifier
-#include <rsa.h>        // RSA
-#include <twofish.h>    // Twofish
-#include <camellia.h>   // Camellia
-#include <serpent.h>    // Serpent
+#include <cryptopp/blowfish.h>   // Blowfish
+#include <cryptopp/chachapoly.h> // ChaCha20Poly1305 Authenticated
+#include <cryptopp/des.h>        // TripleDES
+#include <cryptopp/idea.h>       // IDEA
+#include <cryptopp/pssr.h>       // RSA Signer & Verifier
+#include <cryptopp/rsa.h>        // RSA
+#include <cryptopp/twofish.h>    // Twofish
+#include <cryptopp/camellia.h>   // Camellia
+#include <cryptopp/serpent.h>    // Serpent
 #pragma warning(pop)
 static_assert(sizeof(Enigma::byte) == sizeof(CryptoPP::byte), "Enigma byte size must be the same size with Crypto++'s byte");
 
